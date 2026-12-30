@@ -44,8 +44,10 @@ a:hover{text-decoration:underline}
 .sub{margin-bottom:24px}
 .note.lede{margin:0 0 10px}
 .note{font-size:13px;margin-top:10px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
 .top .sub{margin-bottom:0}
+nav{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 24px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14px}
+nav a.active{color:var(--fg);font-weight:600}
 .brand{flex-shrink:0}
 .brand img{height:36px;width:auto;display:block;filter:brightness(0);opacity:0.9}
 a.brand{text-decoration:none}
@@ -356,6 +358,10 @@ def page(data, now):
 </div>
 <a href="https://qcb.berkeley.edu" class="brand" aria-label="Quantum Computing at Berkeley"><img src="logo.png" alt="Quantum Computing at Berkeley"></a>
 </div>
+<nav aria-label="Leaderboard views">
+<a href="../">Qualified (OPEN)</a>
+<a href="./" class="active">Archive: Nov 2026 competition (OPEN_UNQUALIFIED)</a>
+</nav>
 <div class="cards">{award_card("Holding Lowest T", holder(ranked, line, "lowered_t"), "lowered_t")}{award_card("Holding Lowest qubit-time", holder(ranked, line, "qubit_time"), "qubit_time")}</div>
 <p class="note">{FINAL_NOTE if final else "Nothing is final until the audit after the close, which can drop an entry."}</p>
 <h2>Line to beat</h2>
